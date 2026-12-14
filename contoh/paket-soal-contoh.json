@@ -1,0 +1,162 @@
+{
+ "format": "bimbel-paket",
+ "exam": {
+  "id": "ex-contoh-impor",
+  "kind": "tryout",
+  "title": "Tryout Contoh Hasil Impor",
+  "description": "Tiga soal fiktif untuk mencoba fitur Impor.",
+  "duration_minutes": 5,
+  "passing": {
+   "TWK": 5,
+   "TIU": 5,
+   "TKP": 3
+  },
+  "is_free": true,
+  "is_published": true
+ },
+ "topics": [
+  {
+   "id": "tp-impor-twk",
+   "section": "TWK",
+   "name": "Topik impor TWK (contoh)",
+   "sort_order": 20,
+   "premium_only": false
+  },
+  {
+   "id": "tp-impor-tiu",
+   "section": "TIU",
+   "name": "Topik impor TIU (contoh)",
+   "sort_order": 21,
+   "premium_only": false
+  },
+  {
+   "id": "tp-impor-tkp",
+   "section": "TKP",
+   "name": "Topik impor TKP (contoh)",
+   "sort_order": 22,
+   "premium_only": false
+  }
+ ],
+ "questions": [
+  {
+   "id": "cq01",
+   "topic_id": "tp-impor-twk",
+   "section": "TWK",
+   "position": 1,
+   "body": "Hari Lahir Pancasila diperingati setiap tanggal ...",
+   "explanation": "Hari Lahir Pancasila diperingati setiap 1 Juni.",
+   "options": [
+    {
+     "id": "cq01-A",
+     "label": "A",
+     "body": "17 Agustus",
+     "points": 0
+    },
+    {
+     "id": "cq01-B",
+     "label": "B",
+     "body": "1 Juni",
+     "points": 5
+    },
+    {
+     "id": "cq01-C",
+     "label": "C",
+     "body": "1 Oktober",
+     "points": 0
+    },
+    {
+     "id": "cq01-D",
+     "label": "D",
+     "body": "28 Oktober",
+     "points": 0
+    },
+    {
+     "id": "cq01-E",
+     "label": "E",
+     "body": "10 November",
+     "points": 0
+    }
+   ]
+  },
+  {
+   "id": "cq02",
+   "topic_id": "tp-impor-tiu",
+   "section": "TIU",
+   "position": 2,
+   "body": "Jika 4x + 6 = 30, maka nilai x adalah ...",
+   "explanation": "4x = 24, sehingga x = 6.",
+   "options": [
+    {
+     "id": "cq02-A",
+     "label": "A",
+     "body": "4",
+     "points": 0
+    },
+    {
+     "id": "cq02-B",
+     "label": "B",
+     "body": "5",
+     "points": 0
+    },
+    {
+     "id": "cq02-C",
+     "label": "C",
+     "body": "6",
+     "points": 5
+    },
+    {
+     "id": "cq02-D",
+     "label": "D",
+     "body": "7",
+     "points": 0
+    },
+    {
+     "id": "cq02-E",
+     "label": "E",
+     "body": "8",
+     "points": 0
+    }
+   ]
+  },
+  {
+   "id": "cq03",
+   "topic_id": "tp-impor-tkp",
+   "section": "TKP",
+   "position": 3,
+   "body": "Anda menemukan kesalahan kecil pada laporan yang sudah dikirim ke atasan. Sikap Anda ...",
+   "explanation": "Mengakui dan segera memperbaiki kesalahan menunjukkan integritas dan tanggung jawab.",
+   "options": [
+    {
+     "id": "cq03-A",
+     "label": "A",
+     "body": "Diam saja karena kesalahannya kecil",
+     "points": 1
+    },
+    {
+     "id": "cq03-B",
+     "label": "B",
+     "body": "Segera memberi tahu atasan dan mengirim versi perbaikan",
+     "points": 5
+    },
+    {
+     "id": "cq03-C",
+     "label": "C",
+     "body": "Menunggu atasan menyadarinya",
+     "points": 2
+    },
+    {
+     "id": "cq03-D",
+     "label": "D",
+     "body": "Menyalahkan rekan yang membantu",
+     "points": 1
+    },
+    {
+     "id": "cq03-E",
+     "label": "E",
+     "body": "Memperbaikinya di laporan berikutnya saja",
+     "points": 3
+    }
+   ]
+  }
+ ]
+}
