@@ -1,0 +1,21 @@
+.env
+.env.*
+*.local.*
+*.log
+.DS_Store
+Thumbs.db
+.vs/
+bin/
+obj/
+node_modules/
+private/
+# rahasia dan pengaturan lokal
+*.local
+supabase/.temp/
+supabase/.branches/
+# ekspor data (jangan pernah di-commit)
+*.sql.gz
+*backup*
+*.csv
+# sistem
+dist/

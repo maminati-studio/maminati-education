@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Akun - Panel Admin Bimbel Contoh</title>
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+  <link rel="stylesheet" href="assets/css/belajar.css?v=202612081912">
+  <style>
+    .ak { max-width: 1120px; }
+    /* ringkasan = tombol filter */
+    .ak-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .ak-sum button { font: inherit; text-align: left; display: grid; gap: 2px; padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--strong); cursor: pointer; }
+    .ak-sum button:hover { border-color: var(--teal-dark); }
+    .ak-sum button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: rgba(22, 224, 210, .08); }
+    html[data-theme="dark"] .ak-sum button[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+    .ak-sum b { font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .ak-sum span { font-size: .86rem; color: var(--muted); font-weight: 600; }
+    .ak-sum small { font-size: .78rem; color: var(--teal-dark); font-weight: 700; }
+    /* alat */
+    .ak-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .ak-q { flex: 1 1 260px; min-width: 0; box-sizing: border-box; font: inherit; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--strong); }
+    .ak-q:focus, .ak-sort:focus { outline: none; border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(22, 224, 210, .2); }
+    .ak-sort { font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--strong); }
+    .ak-adm { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; color: var(--muted); cursor: pointer; }
+    .ak-adm input { width: 16px; height: 16px; accent-color: var(--navy); margin: 0; }
+    .ak-count { font-size: .9rem; color: var(--muted); margin: 0 0 8px; }
+    /* daftar akun */
+    .ak-list { display: grid; gap: 8px; }
+    .ak-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 14px 20px; align-items: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .ak-who { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 12px; }
+    .ak-av { grid-row: 1 / 5; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #ffffff; background: var(--navy); font-size: .95rem; }
+    .ak-av.buyer { background: var(--teal-dark); }
+    html[data-theme="dark"] .ak-av { background: #3f5654; }
+    html[data-theme="dark"] .ak-av.buyer { background: var(--teal-dark); }
+    .ak-name { font-weight: 700; color: var(--strong); overflow-wrap: anywhere; }
+    .ak-name .tag-admin { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: var(--paper); color: var(--muted); margin-left: 6px; vertical-align: 2px; }
+    .ak-line { font-size: .86rem; color: var(--muted); overflow-wrap: anywhere; line-height: 1.45; }
+    .ak-line a { color: inherit; }
+    .ak-line a.wa { color: var(--ok); font-weight: 600; text-decoration: none; }
+    .ak-line .warn { color: var(--danger); }
+    .ak-pk { display: grid; gap: 6px; }
+    .ak-pk-head { font-weight: 700; color: var(--strong); font-size: .95rem; }
+    .ak-pk-head.none { color: var(--muted); font-weight: 600; }
+    .ak-pk-head .rp { color: var(--teal-dark); }
+    .ak-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pkc { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: .8rem; line-height: 1.35; padding: 4px 10px; border-radius: 10px; background: var(--paper); color: var(--strong); }
+    .pkc i { font-style: normal; font-weight: 800; font-size: .72rem; }
+    .pkc.beli { background: var(--ok-bg); } .pkc.beli i { color: var(--ok); }
+    .pkc.bonus { background: #fff3d1; } .pkc.bonus i { color: #8a5a00; }
+    html[data-theme="dark"] .pkc.bonus { background: rgba(255, 207, 63, .14); } html[data-theme="dark"] .pkc.bonus i { color: #ffcf3f; }
+    .pkc.admin i { color: var(--muted); }
+    .pkc .until { color: var(--muted); }
+    .pkc.off { opacity: .62; }
+    .pkc.off .until { color: var(--danger); }
+    .ak-act { display: grid; gap: 6px; justify-items: end; }
+    .ak-act .btn { white-space: nowrap; }
+    .ak-more { text-align: center; margin-top: 14px; }
+    .ak-empty { padding: 26px; text-align: center; color: var(--muted); }
+    @media (max-width: 860px) {
+      .ak-row { grid-template-columns: minmax(0, 1fr); }
+      .ak-act { justify-items: start; }
+    }
+  </style>
+</head>
+<body>
+<main style="padding:20px 0 60px">
+  <div class="container ak" id="page">
+    <div class="loading"><span class="spinner"></span> Memuat...</div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script src="assets/js/admin-akun.js?v=202612081912"></script>
+</body>
+</html>

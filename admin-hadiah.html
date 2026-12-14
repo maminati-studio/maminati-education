@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beri Paket - Panel Admin Bimbel Contoh</title>
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+  <link rel="stylesheet" href="assets/css/belajar.css?v=202612081912">
+  <style>
+    .gp { max-width: 760px; }
+    .gp-step { margin-top: 16px; }
+    .gp-step h2 { font-size: 1.05rem; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
+    .gp-step h2 i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #ffffff; display: inline-grid; place-items: center; font-size: .85rem; flex: none; }
+    html[data-theme="dark"] .gp-step h2 i { background: var(--teal); color: var(--navy); }
+    .gp-q { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--strong); }
+    .gp-q:focus { outline: none; border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(22, 224, 210, .2); }
+    .gp-res { display: grid; gap: 8px; margin-top: 10px; }
+    .gp-user { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--strong); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; cursor: pointer; }
+    .gp-user:hover, .gp-user:focus-visible { border-color: var(--teal-dark); outline: none; }
+    .gp-user b { font-size: .98rem; }
+    .gp-user small { color: var(--muted); font-size: .84rem; grid-column: 1; }
+    .gp-user .own { grid-column: 1 / -1; font-size: .8rem; color: var(--teal-dark); font-weight: 600; }
+    .gp-user .pick { grid-row: 1 / 3; grid-column: 2; font-size: .85rem; font-weight: 700; color: var(--teal-dark); }
+    .gp-chosen { border-color: var(--teal-dark); cursor: default; background: rgba(22, 224, 210, .08); }
+    .gp-chosen .pick { color: var(--muted); cursor: pointer; text-decoration: underline; }
+    .gp-pk { display: grid; gap: 8px; }
+    .gp-pk label { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; cursor: pointer; background: var(--surface); }
+    .gp-pk label:has(input:checked) { border-color: var(--teal-dark); background: rgba(22, 224, 210, .08); }
+    .gp-pk input { width: 18px; height: 18px; accent-color: var(--navy); margin: 0; }
+    .gp-pk .pr { font-weight: 700; color: var(--strong); white-space: nowrap; }
+    .gp-pk .off { font-size: .78rem; color: var(--muted); font-weight: 500; }
+    .gp-type { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gp-type button { font: inherit; text-align: left; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--strong); cursor: pointer; }
+    .gp-type button b { display: block; }
+    .gp-type button span { font-size: .84rem; color: var(--muted); }
+    .gp-type button[aria-pressed="true"] { border-color: var(--teal-dark); background: rgba(22, 224, 210, .08); }
+    .gp-more { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 10px; }
+    .gp-more .field { margin: 0; }
+    .gp-go { margin-top: 18px; display: grid; gap: 8px; }
+    .gp-go p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .gp-ok { text-align: center; padding: 26px 18px; }
+    .gp-ok h2 { margin: 0 0 6px; }
+    .gp-hist { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .gp-hist th, .gp-hist td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .gp-wrap { overflow-x: auto; }
+    @media (max-width: 560px) { .gp-type, .gp-more { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main style="padding:20px 0 60px">
+  <div class="container gp" id="page">
+    <div class="loading"><span class="spinner"></span> Memuat...</div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script src="assets/js/admin-hadiah.js?v=202612081912"></script>
+</body>
+</html>

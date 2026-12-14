@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bimbel Contoh - Bimbel CPNS, Kedinasan & Akmil</title>
+  <meta name="description" content="Belajar hari ini. Siap seleksi esok hari. Tempat latihan persiapan seleksi ASN: materi, latihan soal, dan tryout sistem CAT untuk persiapan CPNS, sekolah kedinasan, dan Akmil.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bimbel Contoh">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Bimbel Contoh - Bimbel CPNS, Kedinasan & Akmil">
+  <meta property="og:description" content="Belajar hari ini. Siap seleksi esok hari. Tempat latihan persiapan seleksi ASN: tryout SKD sistem CAT, materi, dan latihan soal untuk CPNS, sekolah kedinasan, dan Akmil. Satu tryout lengkap gratis.">
+  <meta property="og:url" content="https://bimbel.example.com/">
+  <meta property="og:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bimbel Contoh: Belajar hari ini. Siap seleksi esok hari. Satu tryout lengkap gratis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <script>
+    /* Menyalakan animasi muncul saat digulir. Jika skrip utama gagal dimuat, isi halaman tetap ditampilkan. */
+    document.documentElement.classList.add("anim");
+    setTimeout(function () { if (!window.__reveal) document.documentElement.classList.remove("anim"); }, 3500);
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+  <link rel="stylesheet" href="assets/css/beranda.css?v=202612081912">
+</head>
+<body>
+
+<!-- ============ HERO + SIMULATOR CAT ============ -->
+<section class="h2-hero">
+  <div class="container">
+    <div>
+      <h1><span class="l1">Belajar hari ini.</span><span class="l2">Siap seleksi esok hari.</span></h1>
+      <p class="lead">Persiapan CPNS, sekolah kedinasan, dan Akmil bersama Bimbel Contoh. Coba simulasi CAT singkat di halaman ini tanpa daftar, lalu buat akun gratis untuk mengerjakan satu tryout SKD lengkap (110 soal) tanpa bayar.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="daftar.html">Daftar gratis</a>
+        <a class="btn btn-ghost-light" id="hero-wa" href="#" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+      </div>
+      <p class="who">Ujian SKD dinyatakan <b>gugur</b> jika satu subtes saja di bawah ambang batas. Cari tahu bagian terlemahmu sekarang.</p>
+    </div>
+
+    <div class="cat" id="cat" aria-label="Simulasi CAT singkat">
+      <div class="cat-head">
+        <div><div class="t">Cek Kesiapan SKD</div><div class="s">6 soal &middot; 3 menit &middot; tanpa login</div></div>
+        <div class="cat-timer" id="cat-timer" aria-live="off">03:00</div>
+      </div>
+      <div class="cat-body" id="cat-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PITA ACARA (muncul jika admin mengisi) ============ -->
+<div class="event-band hidden" id="event-band">
+  <div class="container">
+    <div><div class="t" id="event-title"></div><div class="small" id="event-when"></div></div>
+    <div class="cd num" id="event-cd"></div>
+  </div>
+</div>
+
+<!-- ============ FOTO KELAS + MOTIVASI ============ -->
+<section class="sec2 white abdi" id="tentang">
+  <div class="container abdi-wrap">
+    <figure class="abdi-photo" data-reveal="left">
+      <div class="pw"><div class="frame"><img src="assets/img/pengajar-kelas.webp" alt="Pengajar Bimbel Contoh menjelaskan strategi sukses seleksi di depan kelas" width="840" height="937" loading="lazy"></div></div>
+    </figure>
+    <div class="abdi-text" data-reveal="stagger">
+      <h2>Lolos seleksi adalah awal, bukan akhir.</h2>
+      <p>Menjadi ASN, perwira, atau lulusan sekolah kedinasan berarti siap melayani: mengurus keperluan warga, menjaga negeri, dan bekerja untuk kepentingan banyak orang.</p>
+      <p>Karena itu persiapannya pun harus sungguh-sungguh. Setiap soal yang kamu pahami hari ini adalah bekal untuk mengabdi dengan baik esok hari.</p>
+      <blockquote>&ldquo;Hari ini belajar memahami, esok mengabdi memberi arti.&rdquo;</blockquote>
+      <p>Pegangan kami dalam membimbing peserta seleksi:</p>
+      <ul class="abdi-points">
+        <li><b>Jujur dalam belajar.</b> Nilai yang didapat dengan usaha sendiri adalah nilai yang bisa dipertanggungjawabkan.</li>
+        <li><b>Disiplin setiap hari.</b> Sedikit tapi rutin lebih kuat daripada belajar semalam sebelum ujian.</li>
+        <li><b>Siap melayani.</b> Tujuan akhirnya bukan sekadar lulus, tetapi bermanfaat bagi masyarakat.</li>
+      </ul>
+      <a class="btn btn-navy" href="daftar.html">Mulai persiapan sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KALENDER CPNS 2026 ============ -->
+<section class="sec2 paper" id="kalender">
+  <div class="container">
+    <div class="kal-top">
+      <div class="head" data-reveal>
+        <h2>Kalender seleksi CPNS 2026</h2>
+        <p>Tanggal resmi dari BKN (Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026). Tahap yang sedang berjalan ditandai otomatis.</p>
+      </div>
+      <div class="kal-now" id="kal-now" data-reveal="right" aria-live="polite">
+        <div class="kal-now-k">Sekarang</div>
+        <div class="kal-now-t" id="kal-now-t">Pengumuman seleksi</div>
+        <div class="kal-skd"><span class="kal-skd-n num" id="kal-skd-n">&ndash;</span><span class="kal-skd-l" id="kal-skd-l">hari lagi menuju SKD<br><small>tes mulai 2 Februari 2027</small></span></div>
+      </div>
+    </div>
+
+    <ol class="kal" id="kal" data-reveal="stagger">
+      <li data-from="2026-11-25" data-to="2026-12-09"><span class="kal-no">1</span><span class="kal-when">25 Nov &ndash; 9 Des 2026</span><span class="kal-what">Pengumuman seleksi</span><span class="kal-note">Pemerintah dan instansi mengumumkan seleksi CPNS 2026 dan formasinya.</span></li>
+      <li data-from="2026-11-27" data-to="2026-12-21"><span class="kal-no">2</span><span class="kal-when">27 Nov &ndash; 21 Des 2026</span><span class="kal-what">Pendaftaran di SSCASN</span><span class="kal-note">Buat akun dan lamar formasi hanya di sscasn.bkn.go.id. Gratis. Jangan tunggu hari terakhir.</span></li>
+      <li data-from="2026-11-27" data-to="2027-01-04"><span class="kal-no">3</span><span class="kal-when">27 Nov 2026 &ndash; 4 Jan 2027</span><span class="kal-what">Seleksi administrasi</span><span class="kal-note">Instansi memeriksa berkas yang kamu unggah.</span></li>
+      <li data-from="2027-01-05" data-to="2027-01-11"><span class="kal-no">4</span><span class="kal-when">5 &ndash; 11 Jan 2027</span><span class="kal-what">Hasil administrasi dan sanggah</span><span class="kal-note">Pengumuman hasil 5&ndash;8 Januari, masa sanggah 9&ndash;11 Januari.</span></li>
+      <li data-from="2027-01-27" data-to="2027-02-01"><span class="kal-no">5</span><span class="kal-when">27 Jan &ndash; 1 Feb 2027</span><span class="kal-what">Jadwal dan lokasi SKD</span><span class="kal-note">Daftar peserta, hari, jam, dan tempat tes diumumkan.</span></li>
+      <li data-from="2027-02-02" data-to="2027-02-21" class="kal-key"><span class="kal-no">6</span><span class="kal-when">2 &ndash; 21 Feb 2027</span><span class="kal-what">Tes SKD</span><span class="kal-note">Pelaksanaan SKD dengan CAT BKN.</span></li>
+      <li data-from="2027-03-01" data-to="2027-04-12"><span class="kal-no">7</span><span class="kal-when">1 Mar &ndash; 12 Apr 2027</span><span class="kal-what">Hasil SKD dan tes SKB</span><span class="kal-note">Hasil SKD 1&ndash;7 Maret, SKB dengan CAT 30 Maret&ndash;6 April, SKB non-CAT 3&ndash;12 April.</span></li>
+      <li data-from="2027-04-15" data-to="2027-06-01"><span class="kal-no">8</span><span class="kal-when">15 Apr &ndash; 1 Jun 2027</span><span class="kal-what">Hasil akhir dan NIP</span><span class="kal-note">Hasil akhir 15&ndash;20 April, pengisian DRH NIP 3&ndash;17 Mei, NIP terbit 1 Juni 2027.</span></li>
+    </ol>
+    <p class="kal-foot">Contoh jadwal seleksi CPNS 2026. Perbarui tanggalnya sesuai pengumuman resmi terbaru dan selalu cek sscasn.bkn.go.id.</p>
+  </div>
+</section>
+
+<!-- ============ FORMAT SKD + KALKULATOR ============ -->
+<section class="sec2 white" id="skd">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Kenali aturan mainnya sebelum ujian</h2>
+      <p>SKD CPNS berisi 110 soal yang dikerjakan dalam 100 menit. Ketiga subtes harus lolos ambang batasnya masing-masing.</p>
+    </div>
+    <div class="skd-wrap">
+      <div data-reveal>
+        <table class="skd-table">
+          <thead><tr><th>Subtes</th><th>Soal</th><th>Penilaian</th><th>Ambang batas</th></tr></thead>
+          <tbody>
+            <tr><td>TWK<small>Wawasan Kebangsaan</small></td><td>30</td><td>Benar 5, salah 0</td><td><span class="cu" data-to="65">65</span> dari 150</td></tr>
+            <tr><td>TIU<small>Intelegensia Umum</small></td><td>35</td><td>Benar 5, salah 0</td><td><span class="cu" data-to="80">80</span> dari 175</td></tr>
+            <tr><td>TKP<small>Karakteristik Pribadi</small></td><td>45</td><td>Tiap pilihan bernilai 1&ndash;5</td><td><span class="cu" data-to="166">166</span> dari 225</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>110</td><td>100 menit</td><td>Nilai maksimal <span class="cu" data-to="550">550</span></td></tr></tfoot>
+        </table>
+        <p class="src">Ambang batas formasi umum menurut KepmenPANRB 674/2026 (sama dengan 2024). Formasi khusus berbeda.</p>
+      </div>
+
+      <div class="calc" id="calc" data-reveal="right">
+        <h3>Kalkulator nilai SKD</h3>
+        <p>Masukkan hasil tryout terakhirmu untuk melihat subtes mana yang belum aman.</p>
+        <div class="in"><label for="c-twk">Benar TWK<small>0 sampai 30 soal</small></label>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Kurangi">&minus;</button><input id="c-twk" type="number" min="0" max="30" value="15" inputmode="numeric"><button type="button" data-step="1" aria-label="Tambah">+</button></div></div>
+        <div class="in"><label for="c-tiu">Benar TIU<small>0 sampai 35 soal</small></label>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Kurangi">&minus;</button><input id="c-tiu" type="number" min="0" max="35" value="15" inputmode="numeric"><button type="button" data-step="1" aria-label="Tambah">+</button></div></div>
+        <div class="in"><label for="c-tkp">Nilai TKP<small>45 sampai 225</small></label>
+          <div class="stepper"><button type="button" data-step="-5" aria-label="Kurangi">&minus;</button><input id="c-tkp" type="number" min="45" max="225" value="160" inputmode="numeric"><button type="button" data-step="5" aria-label="Tambah">+</button></div></div>
+        <div class="out" id="c-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FITUR BERTAB ============ -->
+<section class="sec2" id="fitur">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Satu akun untuk seluruh persiapanmu</h2>
+      <p>Pilih fitur di bawah untuk melihat seperti apa tampilannya di dalam akun.</p>
+    </div>
+    <div class="feat" data-reveal>
+      <div class="feat-tabs" role="tablist" id="feat-tabs"></div>
+      <div>
+        <p class="feat-desc-m" id="feat-desc-m"></p>
+        <div class="stage" id="feat-stage" role="tabpanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRATEGI 3 FASE ============ -->
+<section class="sec2 white" id="strategi">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Belajar bertahap, bukan sekadar mengejar banyak soal</h2>
+      <p>Tiga tahap yang kami pakai untuk membimbing siswa dari awal sampai hari ujian.</p>
+    </div>
+    <div class="phases" id="phases" data-reveal="stagger"></div>
+    <div class="phase-detail" id="phase-detail" data-reveal></div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<section class="sec2" id="program">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Pilih kelas sesuai seleksi yang kamu tuju</h2>
+      <p>Satu akun bisa ikut lebih dari satu kelas.</p>
+    </div>
+    <div class="prog" id="prog" data-reveal="stagger">
+      <a href="daftar.html"><span class="n">CPNS</span><span class="d">Persiapan SKD CPNS: TWK, TIU, TKP</span><span class="go">Daftar</span></a>
+      <a href="daftar.html"><span class="n">Kedinasan</span><span class="d">Persiapan sekolah kedinasan (STAN, IPDN, STIS, dll.)</span><span class="go">Daftar</span></a>
+      <a href="daftar.html"><span class="n">Akmil</span><span class="d">Persiapan seleksi Akademi Militer</span><span class="go">Daftar</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec2 white" id="faq">
+  <div class="container" style="max-width:820px">
+    <div class="head" data-reveal><h2>Pertanyaan yang sering diajukan</h2></div>
+    <div class="faq" data-reveal="stagger">
+      <details name="faq"><summary>Apa bedanya akun gratis dan paket premium?</summary>
+        <p>Akun gratis bisa membaca materi pertama di setiap bagian, mengerjakan 10 soal latihan pertama di topik umum, dan mengerjakan satu tryout SKD lengkap (110 soal, dengan pembahasan) tanpa bayar. Setiap paket premium membuka tryout dan latihan soal di paket itu beserta pembahasannya. Semua materi belajar terbuka untuk pemilik Semua Paket Soal, Paket Kelas, atau minimal 10 paket satuan.</p></details>
+      <details name="faq"><summary>Bagaimana cara membeli paket?</summary>
+        <p>Buka halaman <a href="paket.html">Paket</a>, pilih paket satuan atau bundel, tekan Beli, lalu pilih cara bayar yang tersedia. Total dan biaya layanannya terlihat sebelum kamu membayar. Lewat transfer bank otomatis (virtual account), paket aktif sendiri begitu pembayaran berhasil, tanpa perlu kirim bukti.</p></details>
+      <details name="faq"><summary>Apakah bisa belajar lewat HP?</summary>
+        <p>Bisa. Semua halaman dibuat agar nyaman dibuka dari HP, termasuk ruang tryout.</p></details>
+      <details name="faq"><summary>Kelas online-nya memakai aplikasi apa?</summary>
+        <p>Kelas online berlangsung di Zoom atau Google Meet setiap <b>Senin, Rabu, dan Jumat pukul 19.00 WIB</b>, khusus peserta <a href="paket.html#kelas">Paket Kelas</a>. Harga dan pendaftarannya lewat chat admin. Peserta kelas juga mendapat kuis khusus.</p></details>
+      <details name="faq"><summary>Apakah nilai tryout di sini sama dengan ujian asli?</summary>
+        <p>Cara penilaiannya mengikuti aturan SKD: TWK dan TIU benar bernilai 5, TKP bernilai 1 sampai 5 per pilihan, dengan ambang batas per subtes. Nilai tryout adalah gambaran kesiapan, bukan jaminan hasil ujian.</p></details>
+      <details name="faq"><summary>Saya sudah ikut les tatap muka. Apakah perlu daftar lagi?</summary>
+        <p>Buat akun dengan email pribadimu, lalu kabari admin. Siswa les akan diberi akses sesuai paket les yang diikuti.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BERITA ============ -->
+<section class="sec2" id="berita">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Pengumuman &amp; info seleksi</h2>
+      <p>Ringkasan aturan dan kabar terbaru seputar seleksi ASN, ditulis ulang agar mudah dipahami.</p>
+    </div>
+    <div class="news" data-reveal="stagger">
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container" data-reveal>
+    <div>
+      <h2>Mulai persiapanmu hari ini.</h2>
+      <p>Daftar gratis, kerjakan satu tryout SKD lengkap tanpa bayar, lalu lihat subtes mana yang perlu dikejar.</p>
+    </div>
+    <a class="btn btn-primary" href="daftar.html">Daftar gratis</a>
+  </div>
+</section>
+
+<footer class="site" style="padding-top:8px;border-top:1px solid rgba(255, 255, 255,.1)">
+  <div class="container row between" style="padding-top:24px">
+    <div>
+      <span class="brandmark"><img src="assets/img/logo-mark.png" alt=""><span>Bimbel<br>Contoh</span></span>
+      <p class="small" style="margin-top:8px">Belajar hari ini. Siap seleksi esok hari.<br>Tempat latihan persiapan seleksi ASN.</p>
+    </div>
+    <div class="stack small">
+      <div>WhatsApp: <a id="foot-wa" href="#" target="_blank" rel="noopener"></a></div>
+      <div>Instagram &amp; TikTok: <a id="foot-ig" href="#" target="_blank" rel="noopener"></a></div>
+    </div>
+  </div>
+  <div class="container small" style="margin-top:20px;opacity:.7">&copy; <span id="year"></span> Bimbel Contoh · <a href="privasi.html" style="color:inherit">Kebijakan Privasi</a> · <a href="syarat.html" style="color:inherit">Syarat &amp; Ketentuan</a></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script src="assets/js/beranda.js?v=202612081912"></script>
+</body>
+</html>

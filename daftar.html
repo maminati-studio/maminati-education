@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Akun - Bimbel Contoh</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bimbel Contoh">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Daftar Akun - Bimbel Contoh">
+  <meta property="og:description" content="Belajar hari ini. Siap seleksi esok hari. Tryout SKD sistem CAT, materi, dan latihan soal untuk CPNS, sekolah kedinasan, dan Akmil. Satu tryout lengkap gratis.">
+  <meta property="og:url" content="https://bimbel.example.com/daftar">
+  <meta property="og:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bimbel Contoh: Belajar hari ini. Siap seleksi esok hari. Satu tryout lengkap gratis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+</head>
+<body>
+<div class="auth-page">
+  <div class="container narrow">
+    <a class="brand" href="index.html"><span class="brandmark"><img src="assets/img/logo-mark.png" alt="Bimbel Contoh"><span>Bimbel<br>Contoh</span></span></a>
+
+    <div class="card" id="form-card">
+      <h1 style="font-size:1.5rem">Buat Akun Gratis</h1>
+      <p class="muted">Isi data di bawah untuk mulai belajar.</p>
+      <div id="alert" class="hidden"></div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Nama lengkap</label>
+          <input id="name" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Nomor WhatsApp</label>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input id="password" type="password" autocomplete="new-password" required>
+            <button type="button">Lihat</button>
+          </div>
+          <div class="hint">Minimal 8 karakter.</div>
+        </div>
+        <div class="field">
+          <label>Pilih kelas <span class="muted small">(boleh lebih dari satu)</span></label>
+          <div id="classes"><div class="loading"><span class="spinner"></span> Memuat kelas...</div></div>
+        </div>
+        <p class="small muted" style="margin:0 0 12px">Dengan mendaftar, Anda menyetujui <a href="privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a> Bimbel Contoh.</p>
+        <button class="btn btn-primary btn-block" id="submit" type="submit">Daftar</button>
+      </form>
+    </div>
+
+    <div class="card hidden" id="done-card">
+      <h1 style="font-size:1.5rem">Cek email Anda</h1>
+      <p>Kami sudah mengirim link konfirmasi ke <b id="done-email"></b>. Buka email tersebut dan klik link-nya untuk mengaktifkan akun.</p>
+      <p class="muted small">Tidak menemukan email? Cek folder Spam atau Promosi.</p>
+      <a class="btn btn-navy btn-block" href="masuk.html">Ke halaman Masuk</a>
+    </div>
+
+    <p class="foot">Sudah punya akun? <a href="masuk.html">Masuk</a></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script>
+(async function () {
+  const { $, $$, esc, sb, showAlert, hideAlert, setLoading, errMsg, redirectIfLoggedIn, applyPendingClasses,
+          notConfiguredBanner, renderWaButton, initPasswordToggles, PASSWORD_MIN } = App;
+  renderWaButton();
+  initPasswordToggles();
+  if (notConfiguredBanner()) return;
+  await redirectIfLoggedIn();
+
+  const { data: classes, error } = await sb.from("classes").select("id, name, description").order("sort_order");
+  $("#classes").innerHTML = error || !classes?.length
+    ? '<p class="empty">Kelas belum tersedia. Anda tetap bisa mendaftar.</p>'
+    : classes.map((c) =>
+        '<label class="check"><input type="checkbox" name="class" value="' + esc(c.id) + '"><span><b>' +
+        esc(c.name) + '</b><br><span class="muted small">' + esc(c.description) + "</span></span></label>").join("");
+
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const alert = $("#alert");
+    hideAlert(alert);
+    const name = $("#name").value.trim();
+    const email = $("#email").value.trim().toLowerCase();
+    let phone = $("#phone").value.replace(/\D/g, "");
+    const password = $("#password").value;
+    const chosen = $$('input[name="class"]:checked').map((i) => i.value);
+
+    if (name.length < 3) return showAlert(alert, "Nama lengkap minimal 3 huruf.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAlert(alert, "Format email tidak valid.");
+    if (phone.startsWith("0")) phone = "62" + phone.slice(1);
+    if (!/^62\d{8,13}$/.test(phone)) return showAlert(alert, "Nomor WhatsApp tidak valid. Contoh: 081234567890");
+    if (password.length < PASSWORD_MIN) return showAlert(alert, "Password minimal " + PASSWORD_MIN + " karakter.");
+    if (classes?.length && !chosen.length) return showAlert(alert, "Pilih minimal satu kelas.");
+
+    const btn = $("#submit");
+    setLoading(btn, true, "Mendaftarkan...");
+    const { data, error } = await sb.auth.signUp({
+      email, password,
+      options: {
+        data: { full_name: name, phone, classes: chosen, source: App.signupSource() },
+        emailRedirectTo: location.origin + location.pathname.replace(/[^/]*$/, "") + "dashboard.html",
+      },
+    });
+    setLoading(btn, false);
+    if (error) return showAlert(alert, errMsg(error));
+
+    // Jika konfirmasi email dimatikan, pengguna langsung masuk
+    if (data.session) {
+      await applyPendingClasses();
+      location.replace("dashboard.html");
+      return;
+    }
+    // Supabase tidak memberi tahu jika email sudah terdaftar (demi keamanan);
+    // tanda-tandanya: identities kosong
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      return showAlert(alert, "Email ini sudah terdaftar. Silakan masuk atau gunakan Lupa Password.");
+    }
+    $("#done-email").textContent = email;
+    $("#form-card").classList.add("hidden");
+    $("#done-card").classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Paket - Panel Admin Bimbel Contoh</title>
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+  <link rel="stylesheet" href="assets/css/belajar.css?v=202612081912">
+  <style>
+    .ap-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: start; }
+    .ap-pk { border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; background: var(--surface); }
+    .ap-pk + .ap-pk { margin-top: 12px; }
+    .ap-pk.off { opacity: .72; border-style: dashed; }
+    .ap-row { display: grid; gap: 10px; grid-template-columns: 2fr 1fr 1fr; }
+    .ap-row .field, .ap-pk .field { margin: 0; }
+    .ap-pk .sub { font-size: .86rem; color: var(--muted); line-height: 1.5; }
+    .ap-pk .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .ap-switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; }
+    .ap-tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .ap-tbl th, .ap-tbl td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .ap-tbl th { color: var(--strong); }
+    .ap-tbl td.n { text-align: right; white-space: nowrap; }
+    .ap-wrap { overflow-x: auto; }
+    .ap-grid aside .card { position: sticky; top: 84px; }
+    @media (max-width: 900px) { .ap-grid aside .card { position: static; } }
+    .ap-checks { display: grid; gap: 6px; max-height: 220px; overflow: auto; padding: 4px 2px; }
+    .ap-checks label { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+    @media (max-width: 900px) { .ap-grid { grid-template-columns: 1fr; } .ap-row { grid-template-columns: 1fr 1fr; } .ap-row .field:first-child { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+<main style="padding:20px 0 60px">
+  <div class="container" id="page">
+    <div class="loading"><span class="spinner"></span> Memuat...</div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script src="assets/js/admin-paket.js?v=202612081912"></script>
+</body>
+</html>

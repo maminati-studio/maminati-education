@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin-
+Disallow: /statistik
+Sitemap: https://bimbel.example.com/sitemap.xml

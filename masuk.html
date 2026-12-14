@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - Bimbel Contoh</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bimbel Contoh">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Masuk - Bimbel Contoh">
+  <meta property="og:description" content="Belajar hari ini. Siap seleksi esok hari. Tryout SKD sistem CAT, materi, dan latihan soal untuk CPNS, sekolah kedinasan, dan Akmil. Satu tryout lengkap gratis.">
+  <meta property="og:url" content="https://bimbel.example.com/masuk">
+  <meta property="og:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bimbel Contoh: Belajar hari ini. Siap seleksi esok hari. Satu tryout lengkap gratis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+</head>
+<body>
+<div class="auth-page">
+  <div class="container narrow">
+    <a class="brand" href="index.html"><span class="brandmark"><img src="assets/img/logo-mark.png" alt="Bimbel Contoh"><span>Bimbel<br>Contoh</span></span></a>
+    <div class="card">
+      <h1 style="font-size:1.5rem">Masuk</h1>
+      <p class="muted">Selamat datang kembali. Lanjutkan belajarmu.</p>
+      <div id="alert" class="hidden"></div>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input id="password" type="password" autocomplete="current-password" required>
+            <button type="button">Lihat</button>
+          </div>
+        </div>
+        <p class="small" style="text-align:right;margin-top:-6px"><a href="lupa-password.html">Lupa password?</a></p>
+        <button class="btn btn-primary btn-block" id="submit" type="submit">Masuk</button>
+      </form>
+    </div>
+    <p class="foot">Belum punya akun? <a href="daftar.html">Daftar gratis</a></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script>
+(async function () {
+  const { $, sb, showAlert, hideAlert, setLoading, errMsg, redirectIfLoggedIn, safeNext,
+          applyPendingClasses, notConfiguredBanner, renderWaButton, initPasswordToggles } = App;
+  renderWaButton();
+  initPasswordToggles();
+  if (notConfiguredBanner()) return;
+  await redirectIfLoggedIn();
+
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const alert = $("#alert");
+    hideAlert(alert);
+    const email = $("#email").value.trim().toLowerCase();
+    const password = $("#password").value;
+    if (!email || !password) return showAlert(alert, "Isi email dan password.");
+    const btn = $("#submit");
+    setLoading(btn, true, "Masuk...");
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) { setLoading(btn, false); return showAlert(alert, errMsg(error)); }
+    await applyPendingClasses();
+    await Promise.race([Promise.all([App.track("masuk"), App.markActive(true)]), new Promise((r) => setTimeout(r, 1500))]);
+    location.replace(safeNext() || "dashboard.html");
+  });
+})();
+</script>
+</body>
+</html>

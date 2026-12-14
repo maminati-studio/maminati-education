@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paket Soal Premium - Bimbel Contoh</title>
+  <meta name="description" content="Pilih paket tryout SKD Bimbel Contoh: beli per paket atau sekaligus semua paket. Semua Paket Soal, Paket Kelas, atau minimal 10 paket satuan membuka semua materi belajar.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bimbel Contoh">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Paket Soal Premium - Bimbel Contoh">
+  <meta property="og:description" content="Pilih paket tryout SKD Bimbel Contoh: beli per paket atau sekaligus semua paket. Semua Paket Soal, Paket Kelas, atau minimal 10 paket satuan membuka semua materi belajar.">
+  <meta property="og:url" content="https://bimbel.example.com/paket">
+  <meta property="og:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bimbel Contoh: Belajar hari ini. Siap seleksi esok hari. Satu tryout lengkap gratis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bimbel.example.com/assets/img/og.jpg?v=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>try{if(localStorage.getItem("oa_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612081912">
+  <link rel="stylesheet" href="assets/css/belajar.css?v=202612081912">
+  <style>
+    .pk-head { max-width: 720px; margin: 8px 0 22px; }
+    .pk-head h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 8px; letter-spacing: -.02em; }
+    .pk-head p { color: var(--muted); margin: 0; line-height: 1.65; }
+    .pk-bundle { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; background: var(--navy); color: #ffffff; border-radius: var(--radius); padding: 28px; margin-bottom: 26px; }
+    .pk-bundle h2 { margin: 0 0 6px; font-size: 1.5rem; color: #ffffff; }
+    .pk-bundle p { margin: 0; color: #cad7d6; line-height: 1.6; }
+    .pk-bundle .pk-price b { color: var(--teal); }
+    .pk-bundle .pk-inc li { color: #e6edec; }
+    .pk-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .pk-price b { font-size: 1.9rem; font-weight: 800; color: var(--strong); letter-spacing: -.02em; }
+    .pk-price s { color: var(--muted); font-size: .95rem; }
+    .pk-promo { display: inline-block; width: max-content; align-self: flex-start; justify-self: start; margin-top: 6px; font-size: .78rem; font-weight: 800; background: #ffcf3f; color: #12302e; border-radius: 999px; padding: 3px 10px; }
+    .pk-bundle .pk-price s { color: rgba(255, 255, 255,.6); }
+    .pay-dlg { border: 0; border-radius: 20px; padding: 24px; width: min(440px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(18, 48, 46,.3); }
+    .pay-dlg::backdrop { background: rgba(18, 48, 46,.55); }
+    .pay-dlg h2 { font-size: 1.15rem; margin: 0 32px 14px 0; color: var(--strong); }
+    .pay-x { position: absolute; top: 12px; right: 12px; margin: 0; }
+    .pay-x button { border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px 8px; }
+    .pay-total { display: flex; align-items: center; gap: 10px; background: rgba(22, 224, 210,.12); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+    .pay-total span { font-size: .85rem; color: var(--muted); flex: 1; }
+    .pay-total b { font-size: 1.35rem; color: var(--strong); }
+    .pay-acc { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+    .pay-k { font-size: .8rem; font-weight: 700; color: var(--teal-dark); }
+    .pay-no { font-size: 1.15rem; font-weight: 800; color: var(--strong); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+    .pay-own { font-size: .82rem; color: var(--muted); }
+    .pay-steps { margin: 14px 0; padding-left: 1.2em; font-size: .9rem; }
+    .pay-steps li { margin-bottom: 4px; }
+    .pay-for { margin: -6px 0 14px; color: var(--muted); font-size: .92rem; }
+    .pay-opts { display: grid; gap: 8px; margin-bottom: 14px; }
+    .pay-opt { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+    .pay-opt:has(input:checked) { border-color: var(--teal-dark); background: rgba(22, 224, 210,.1); }
+    .pay-opt:has(input:focus-visible) { outline: 3px solid var(--teal-dark); outline-offset: 2px; }
+    .pay-opt input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--teal-dark); }
+    .pay-opt b { display: block; color: var(--strong); font-size: .98rem; }
+    .pay-opt small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.45; margin-top: 2px; }
+    .pay-opt-sum { display: block; margin-top: 6px; font-size: .9rem; font-weight: 700; color: var(--strong); }
+    .pay-note { margin: -4px 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 207, 63,.18); font-size: .86rem; line-height: 1.5; color: var(--ink); }
+    .pay-back { border: 0; background: none; padding: 0; margin: 0 0 10px; font: inherit; font-size: .88rem; font-weight: 700; color: var(--teal-dark); cursor: pointer; }
+    .pk-hist { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .pk-hist th, .pk-hist td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .pk-hist th { font-size: .78rem; color: var(--muted); font-weight: 700; }
+    .pk-inc { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; font-size: .93rem; }
+    .pk-inc li { display: flex; gap: 8px; color: var(--ink); }
+    .pk-inc li::before { content: ""; flex: 0 0 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--teal); }
+    .pk-card.owned { outline: 2px solid var(--teal); }
+    .pk-card:target { outline: 3px solid var(--teal-dark); }
+    .pk-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 30px 0 0; padding: 0; list-style: none; counter-reset: s; }
+    .pk-steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; counter-increment: s; line-height: 1.55; }
+    .pk-steps li::before { content: counter(s); display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: var(--navy); color: var(--teal); font-weight: 800; margin-bottom: 8px; }
+    .pk-steps b { display: block; color: var(--strong); }
+    /* Paket Kelas */
+    .pk-kelas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; background: var(--surface); border: 1.5px solid rgba(22, 224, 210, .55); border-radius: var(--radius); padding: 28px; margin-bottom: 26px; scroll-margin-top: 90px; }
+    .pk-kelas h2 { margin: 10px 0 6px; font-size: 1.45rem; color: var(--strong); }
+    .pk-kelas-main > p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; }
+    .pk-kelas-side { display: grid; gap: 12px; justify-items: start; }
+    .pk-jadwal { display: grid; gap: 8px; padding: 16px 18px; border-radius: 14px; background: var(--navy); color: #ffffff; width: 100%; box-sizing: border-box; }
+    .pk-jadwal-k { font-size: .85rem; color: #cad7d6; font-weight: 600; }
+    .pk-days { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pk-days b { padding: 5px 12px; border-radius: 999px; background: rgba(22, 224, 210, .18); color: var(--teal); font-size: .95rem; }
+    .pk-time { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; color: #ffffff; }
+    .pk-kelas-price { margin: 0; color: var(--ink); }
+    .pk-kelas-price b { color: var(--strong); }
+    .pk-kelas-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 720px) { .pk-bundle, .pk-kelas { grid-template-columns: 1fr; padding: 22px; } }
+  </style>
+</head>
+<body>
+<main style="padding:20px 0 64px">
+  <div class="container" id="page">
+    <div class="loading"><span class="spinner"></span> Memuat paket...</div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=202612081912"></script>
+<script src="assets/js/demo-backend.js"></script>
+<script src="assets/js/app.js?v=202612081912"></script>
+<script src="assets/js/paket.js?v=202612081912"></script>
+</body>
+</html>
