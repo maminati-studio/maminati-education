@@ -1,0 +1,126 @@
+/* Lembar rapor: selalu tampil seperti kertas putih (juga di mode gelap) agar sama dengan hasil cetak.
+   Dicetak/PDF: halaman 1 biodata, halaman 2 catatan pengajar, halaman 3 tentang Bimbel Contoh. */
+.rp-sheet { --rp-ink: #1e2b2a; --rp-muted: #5c6867; --rp-line: #dfe6e5; --rp-navy: #12302e; --rp-teal: #0b8f88; --rp-mint: #f1f7f6;
+  max-width: 820px; margin: 0 auto; color: var(--rp-ink); font-size: 15px; line-height: 1.6; }
+.rp-page { background: #ffffff; padding: 36px 40px 34px; border-radius: 6px; box-shadow: 0 1px 3px rgba(18, 48, 46, .08), 0 10px 30px rgba(18, 48, 46, .08); }
+.rp-page + .rp-page { margin-top: 22px; }
+
+.rp-head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding-bottom: 18px; border-bottom: 3px solid var(--rp-navy); }
+.rp-head img { width: 52px; height: 52px; border-radius: 12px; }
+.rp-brand b { display: block; font-size: 1.2em; color: var(--rp-navy); letter-spacing: -.01em; }
+.rp-brand span { font-size: .85em; color: var(--rp-muted); }
+.rp-title { text-align: right; }
+.rp-title h1 { margin: 0; font-size: 1.55em; line-height: 1.15; color: var(--rp-navy); letter-spacing: -.02em; }
+.rp-title span { font-size: .9em; color: var(--rp-muted); font-weight: 600; }
+
+.rp-hero { margin: 26px 0 8px; padding: 22px 24px; border-radius: 14px; background: var(--rp-navy); color: #ffffff; display: grid; gap: 2px; }
+.rp-hero small { font-size: .85em; color: #a9cfcb; }
+.rp-hero b { font-size: 1.85em; line-height: 1.2; letter-spacing: -.02em; }
+.rp-hero span { margin-top: 6px; justify-self: start; font-size: .85em; font-weight: 700; color: var(--rp-navy); background: #16e0d2; padding: 3px 12px; border-radius: 999px; }
+
+.rp-run { display: flex; justify-content: space-between; gap: 12px; font-size: .8em; color: var(--rp-muted); padding-bottom: 8px; border-bottom: 2px solid var(--rp-navy); }
+
+.rp-sec { margin-top: 22px; break-inside: avoid-page; }
+.rp-sec h2 { font-size: 1.02em; color: var(--rp-navy); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rp-line); }
+.rp-sec p { margin: 0 0 8px; }
+.rp-bio { margin: 0; display: grid; }
+.rp-bio div { display: grid; grid-template-columns: 210px 1fr; gap: 12px; padding: 9px 2px; border-bottom: 1px dashed var(--rp-line); }
+.rp-bio dt { color: var(--rp-muted); font-weight: 600; }
+.rp-bio dd { margin: 0; font-weight: 700; color: var(--rp-navy); overflow-wrap: anywhere; }
+.rp-dash { color: var(--rp-muted); font-weight: 400; }
+
+.rp-asp { display: grid; gap: 10px; }
+.rp-a { border: 1px solid var(--rp-line); border-left: 4px solid var(--rp-teal); border-radius: 8px; padding: 10px 14px; break-inside: avoid; }
+.rp-a-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.rp-a-top b { flex: 1 1 200px; color: var(--rp-navy); }
+.rp-a p { margin: 6px 0 0; font-size: .93em; }
+.rp-badge { font-size: .8em; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.rp-l0 { background: #eef1f1; color: #5c6867; }
+.rp-l1, .rp-l2 { background: #fdecee; color: #a8232f; }
+.rp-l3 { background: #fff3d6; color: #8a5a00; }
+.rp-l4 { background: #e6f6ef; color: #0b6b49; }
+.rp-l5 { background: #dcf7f4; color: #0a6f69; }
+.rp-dots { display: inline-flex; gap: 4px; }
+.rp-dots i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8e7; }
+.rp-dots i.on { background: var(--rp-teal); }
+.rp-scale { font-size: .78em; color: var(--rp-muted); margin-top: 8px !important; }
+
+.rp-tbl { width: 100%; border-collapse: collapse; font-size: .9em; }
+.rp-tbl th { text-align: left; font-size: .85em; color: var(--rp-muted); font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--rp-line); }
+.rp-tbl td { padding: 7px 8px; border-bottom: 1px solid #eef2f1; vertical-align: top; }
+.rp-tbl .n { text-align: right; font-variant-numeric: tabular-nums; }
+.rp-ok { color: #0b6b49; font-weight: 600; }
+.rp-no { color: #a8232f; font-weight: 600; }
+.rp-bar { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: #e2e8e7; vertical-align: middle; overflow: hidden; }
+.rp-bar i { display: block; height: 100%; background: var(--rp-teal); border-radius: 3px; }
+.rp-empty { color: var(--rp-muted); font-size: .92em; font-style: italic; }
+.rp-saran { margin: 0; padding-left: 22px; }
+.rp-saran li { margin-bottom: 6px; padding-left: 4px; }
+
+.rp-foot { margin-top: 34px; break-inside: avoid; }
+.rp-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.rp-sign { display: grid; text-align: center; }
+.rp-sign span { font-size: .9em; color: var(--rp-muted); margin-bottom: 56px; line-height: 1.45; }
+.rp-sign b { color: var(--rp-navy); border-top: 1px solid var(--rp-ink); padding-top: 5px; }
+.rp-sign small { color: var(--rp-muted); }
+
+/* Halaman 3: tentang Bimbel Contoh */
+.rp-promo { margin-top: 18px; }
+.rp-pr-top { display: grid; grid-template-columns: 1fr 210px; gap: 18px; align-items: end; background: var(--rp-mint); border-radius: 16px; padding: 22px 0 0 24px; overflow: hidden; }
+.rp-pr-txt { padding-bottom: 22px; }
+.rp-pr-txt img { border-radius: 11px; }
+.rp-pr-txt h2 { margin: 10px 0 6px; font-size: 1.6em; line-height: 1.2; color: var(--rp-navy); letter-spacing: -.02em; }
+.rp-pr-txt p { margin: 0; color: var(--rp-ink); }
+.rp-pr-foto { width: 100%; height: auto; display: block; }
+.rp-pr-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+.rp-pr-list li { padding-left: 14px; border-left: 3px solid var(--rp-teal); }
+.rp-pr-list b { display: block; color: var(--rp-navy); }
+.rp-pr-list span { font-size: .9em; color: var(--rp-muted); }
+.rp-pr-h { margin: 24px 0 0; font-size: 1.1em; color: var(--rp-navy); }
+.rp-pr-sub { margin: 0 0 10px; font-size: .85em; color: var(--rp-muted); }
+.rp-sos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rp-so { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; border: 1px solid var(--rp-line); border-radius: 12px; padding: 12px; break-inside: avoid; }
+.rp-so img { width: 96px; height: 96px; display: block; }
+.rp-so div { display: grid; }
+.rp-so-i { color: var(--rp-teal); line-height: 0; margin-bottom: 4px; }
+.rp-so small { font-size: .8em; color: var(--rp-muted); font-weight: 600; }
+.rp-so b { color: var(--rp-navy); font-size: 1.05em; overflow-wrap: anywhere; }
+.rp-so-s { font-size: .82em; color: var(--rp-muted); }
+.rp-pr-cta { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: var(--rp-navy); color: #ffffff; display: grid; gap: 2px; }
+.rp-pr-cta span { font-size: .9em; color: #cfe5e2; }
+
+/* Halaman */
+.rp-bar-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; max-width: 820px; margin: 0 auto 16px; }
+.rp-bar-top select { font: inherit; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--strong); }
+.rp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .rp-sheet { font-size: 14.5px; }
+  .rp-page { padding: 22px 16px; border-radius: 8px; }
+  .rp-head { grid-template-columns: auto 1fr; }
+  .rp-title { grid-column: 1 / -1; text-align: left; }
+  .rp-bio div { grid-template-columns: 1fr; gap: 0; }
+  .rp-signs { gap: 18px; }
+  .rp-tbl { font-size: .82em; }
+  .rp-tbl th, .rp-tbl td { padding: 6px 4px; }
+  .rp-pr-top { grid-template-columns: 1fr 120px; padding: 16px 0 0 16px; }
+  .rp-pr-list, .rp-sos { grid-template-columns: 1fr; }
+}
+
+@page { size: A4; margin: 12mm 13mm 12mm; }
+@media print {
+  body { background: #ffffff !important; }
+  .topbar, .crumb, .rp-bar-top, .wa-float, .site-footer, .no-print, #toast { display: none !important; }
+  main { padding: 0 !important; }
+  .container { max-width: none !important; padding: 0 !important; }
+  .rp-sheet { max-width: none; margin: 0; font-size: 13.5px; }
+  .rp-page { box-shadow: none; border-radius: 0; padding: 0; }
+  .rp-page + .rp-page { margin-top: 0; break-before: page; }
+  .rp-p1 .rp-bio div { padding: 11px 2px; }
+  .rp-p2 { font-size: 13px; }
+  .rp-p2 .rp-sec { margin-top: 16px; }
+  .rp-p2 .rp-foot { margin-top: 26px; }
+  .rp-p2 .rp-sign span { margin-bottom: 44px; }
+  .rp-page, .rp-hero, .rp-hero span, .rp-badge, .rp-dots i, .rp-bar, .rp-bar i, .rp-a, .rp-pr-top, .rp-pr-cta, .rp-run {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
